@@ -53,7 +53,8 @@ bibtex: '@misc{kamali2026saturnsymbolicspatialreasoning,
 <p>SATURN uses a VLM to identify which objects the question needs and a code LLM to write a short program over an estimated 3D scene. The program uses soft predicates in frames defined by a position and facing direction at an object or camera. A soft-logic engine runs the program and selects the object or option with the highest score for the claim.</p>
 
 <figure>
-<img src="{{ site.baseurl }}/files/saturn/pipeline.webp" alt="SATURN overview: query-guided scene estimation, spatial engine, and program generation and execution" loading="lazy" width="1800" height="654">
+<img class="img--light" src="{{ site.baseurl }}/files/saturn/pipeline.webp" alt="SATURN overview: query-guided scene estimation, spatial engine, and program generation and execution" loading="lazy" width="1800" height="654">
+<img class="img--dark" src="{{ site.baseurl }}/files/saturn/pipeline.dark.webp" alt="SATURN overview: query-guided scene estimation, spatial engine, and program generation and execution" loading="lazy" width="1800" height="654">
 <figcaption>SATURN overview (Figure 2 of the paper).</figcaption>
 </figure>
 
@@ -77,7 +78,8 @@ bibtex: '@misc{kamali2026saturnsymbolicspatialreasoning,
 </div>
 
 <figure>
-<img src="{{ site.baseurl }}/files/saturn/benchmark.webp" alt="Overview of the 3D FORCE benchmark with its SAG and REF subsets" loading="lazy" width="1800" height="650">
+<img class="img--light" src="{{ site.baseurl }}/files/saturn/benchmark.webp" alt="Overview of the 3D FORCE benchmark with its SAG and REF subsets" loading="lazy" width="1800" height="650">
+<img class="img--dark" src="{{ site.baseurl }}/files/saturn/benchmark.dark.webp" alt="Overview of the 3D FORCE benchmark with its SAG and REF subsets" loading="lazy" width="1800" height="650">
 <figcaption>Overview of 3D FORCE (Figure 3 of the paper). Download the benchmark from <a href="https://huggingface.co/datasets/iamdanialkamali/3D-FORCE-Zip">Hugging Face</a>.</figcaption>
 </figure>
 
@@ -114,11 +116,13 @@ bibtex: '@misc{kamali2026saturnsymbolicspatialreasoning,
 
 <div class="sat-twocol">
 <figure>
-<img src="{{ site.baseurl }}/files/saturn/perspective.webp" alt="Accuracy on SAG and REF by perspective setting for InternVL3.5-38B, Gemini-3.1-Pro, Qwen3.5-35B, and SATURN" loading="lazy" width="921" height="851">
+<img class="img--light" src="{{ site.baseurl }}/files/saturn/perspective.webp" alt="Accuracy on SAG and REF by perspective setting for InternVL3.5-38B, Gemini-3.1-Pro, Qwen3.5-35B, and SATURN" loading="lazy" width="921" height="851">
+<img class="img--dark" src="{{ site.baseurl }}/files/saturn/perspective.dark.webp" alt="Accuracy on SAG and REF by perspective setting for InternVL3.5-38B, Gemini-3.1-Pro, Qwen3.5-35B, and SATURN" loading="lazy" width="921" height="851">
 <figcaption>Accuracy by perspective setting (Figure 4). Every VLM performs best with a single camera frame, with accuracy dropping when an object frame or a second camera frame is involved. Across settings, SATURN varies by about 7 points on SAG and 13 on REF, while each VLM varies by at least 22 points.</figcaption>
 </figure>
 <figure>
-<img src="{{ site.baseurl }}/files/saturn/hops.webp" alt="REF accuracy by number of reasoning hops" loading="lazy" width="921" height="418">
+<img class="img--light" src="{{ site.baseurl }}/files/saturn/hops.webp" alt="REF accuracy by number of reasoning hops" loading="lazy" width="921" height="418">
+<img class="img--dark" src="{{ site.baseurl }}/files/saturn/hops.dark.webp" alt="REF accuracy by number of reasoning hops" loading="lazy" width="921" height="418">
 <figcaption>REF accuracy by number of reasoning hops (Figure 5). From zero to six hops, accuracy falls from 94% to 67% for SATURN, from 80% to 33% for Gemini-3.1-Pro, and from 74% to 29% for Qwen3.5-35B. SATURN outperforms every baseline at each hop count.</figcaption>
 </figure>
 </div>

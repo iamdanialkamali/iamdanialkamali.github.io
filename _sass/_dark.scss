@@ -1,0 +1,364 @@
+/* ==========================================================================
+   DARK MODE
+   Applied when <html data-theme="dark">. The attribute is set before first
+   paint by the script in _includes/head/custom.html (saved choice, else the
+   system preference) and flipped by the masthead toggle (#theme-toggle).
+   ========================================================================== */
+
+$dk-bg        : #121417;  // page
+$dk-deep      : #0e1013;  // masthead, footer
+$dk-surface   : #1a1d22;  // cards, news items, code
+$dk-surface-2 : #22262c;  // hover
+$dk-border    : #2b3038;
+$dk-border-2  : #3a414b;
+$dk-text      : #d5d9df;  // 13:1 on $dk-bg
+$dk-heading   : #eef0f3;
+$dk-muted     : #9ba4ae;  // 7.3:1
+$dk-accent    : #7cc0f5;  // 9.4:1
+$dk-accent-hv : #a8d6fa;
+$dk-amber     : #e2b65c;
+
+/* light/dark image pairs: <img class="img--light" ...><img class="img--dark" ...>
+   Only the image for the active theme is displayed (and, with loading="lazy",
+   only that one is downloaded). Dark variants live next to the original as
+   name.dark.ext and are generated from it. */
+html:not([data-theme="dark"]) .img--dark { display: none !important; }
+html[data-theme="dark"] .img--light { display: none !important; }
+
+/* toggle button (both themes) */
+.masthead__menu {
+  display: flex;
+  align-items: center;
+
+  #site-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 0.75rem;
+  padding: 0;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  background: transparent;
+  color: $masthead-link-color;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    color: $masthead-link-color-hover;
+    border-color: $light-gray;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $info-color;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-sun { display: none; }
+}
+
+html[data-theme="dark"] {
+  background-color: $dk-bg;
+  color-scheme: dark;
+
+  .theme-toggle {
+    border-color: $dk-border-2;
+    color: $dk-text;
+
+    &:hover { color: $dk-accent; border-color: $dk-accent; }
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+  }
+
+  body { background: $dk-bg; color: $dk-text; }
+
+  h1, h2, h3, h4, h5, h6,
+  .page__title, .archive__item-title { color: $dk-heading; }
+
+  a { color: $dk-accent; }
+  a:hover { color: $dk-accent-hv; }
+
+  hr { border-top-color: $dk-border; }
+  blockquote { border-left-color: $dk-border-2; }
+  figcaption { color: $dk-muted; }
+
+  ::selection { background: $dk-accent; color: $dk-deep; }
+
+  p > code, a > code, li > code, figcaption > code, td > code {
+    background: $dk-surface;
+    border-color: $dk-border;
+  }
+  .highlighter-rouge, div.highlighter-rouge, pre, .highlight {
+    background: $dk-surface;
+  }
+
+  table { border-color: $dk-border-2; }
+  thead { background-color: $dk-surface; border-bottom-color: $dk-border-2; }
+  th, td { border-color: $dk-border-2; }
+
+  /* masthead and navigation */
+  .masthead { background: $dk-deep; border-bottom-color: $dk-border; }
+  .greedy-nav { background: $dk-deep; }
+  .greedy-nav a { color: $dk-text; }
+  .greedy-nav a:hover { color: $dk-accent; }
+  .greedy-nav .visible-links li:first-child a { color: $dk-heading; }
+  .greedy-nav .visible-links a:before { background: $dk-accent; }
+  .greedy-nav button { background-color: $dk-surface-2; }
+  .greedy-nav .hidden-links {
+    background: $dk-surface;
+    border-color: $dk-border;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+
+    a:hover { color: $dk-accent; background: $dk-surface-2; }
+    li { border-bottom-color: $dk-border; }
+    &:before { border-color: $dk-border transparent; }
+    &:after { border-color: $dk-surface transparent; }
+  }
+
+  /* sidebar */
+  .author__avatar img { border-color: $dk-border; }
+  .author__name { color: $dk-heading; }
+  .author__bio, .author__urls .icon { color: $dk-muted; }
+  .author__urls { background: $dk-bg; border-color: $dk-border; }
+  .author__urls .icon-text, .author__urls a { color: $dk-text; }
+  .author__urls a:hover { color: $dk-accent; }
+  .author__urls:before { border-color: $dk-border transparent; }
+  .author__urls:after { border-color: $dk-bg transparent; }
+  .fa-github, .fa-github-square, .fa-github-alt { color: $dk-text; }
+
+  .author__urls-wrapper button {
+    background: $dk-surface;
+    color: $dk-text;
+    border-color: $dk-border-2;
+  }
+
+  /* page */
+  .page__content h2 { border-bottom-color: $dk-border; }
+  .page__meta, .archive__subtitle, .page__date { color: $dk-muted; }
+  .archive__subtitle { border-bottom-color: $dk-border; }
+  .page__share, .page__related, .pagination li a { border-color: $dk-border; }
+  .toc { background: $dk-surface; border-color: $dk-border; color: $dk-text; }
+  .notice, [class*="notice--"] { background-color: $dk-surface; color: $dk-text; }
+
+  .btn--inverse {
+    background-color: $dk-surface;
+    color: $dk-text !important;
+    border-color: $dk-border-2 !important;
+  }
+
+  input, textarea, select {
+    background-color: $dk-surface;
+    color: $dk-text;
+    border-color: $dk-border-2;
+  }
+
+  /* footer */
+  .page__footer {
+    background-color: $dk-deep;
+    border-top-color: $dk-border;
+    color: $dk-muted;
+
+    a { color: $dk-text; }
+    a:hover { color: $dk-accent; }
+    .fas, .fab, .far, .fal { color: $dk-muted; }
+  }
+
+  /* news (_includes/news.html) */
+  .news-item {
+    background-color: $dk-surface;
+    border-left-color: $dk-accent;
+    box-shadow: none;
+  }
+  .news-date { color: $dk-muted; }
+  .news-content { color: $dk-text; }
+  .news-content b { color: $dk-accent; }
+
+  /* publication list (_includes/short-pub.html) */
+  .pub-item { border-bottom-color: $dk-border; }
+  .pub-authors { color: $dk-muted; }
+  .pub-authors b { color: $dk-heading; }
+  .pub-venue { color: $dk-muted; }
+  .pub-badge {
+    background: rgba($dk-accent, 0.10);
+    border-color: rgba($dk-accent, 0.35);
+    color: $dk-accent;
+  }
+  .pub-badge--award {
+    background: rgba($dk-amber, 0.12);
+    border-color: rgba($dk-amber, 0.45);
+    color: $dk-amber;
+  }
+  .pub-links a {
+    background: transparent;
+    border-color: $dk-border-2;
+    color: $dk-accent;
+  }
+  .pub-links a:hover, .pub-links a:focus-visible {
+    background: $dk-accent;
+    border-color: $dk-accent;
+    color: $dk-deep;
+  }
+
+  /* publication and post pages (_layouts/publication.html, single.html) */
+  .page__affiliations { color: $dk-muted; }
+  .download-link a {
+    background-color: transparent;
+    color: $dk-accent;
+    border-color: $dk-accent;
+  }
+  .download-link a:hover {
+    background-color: $dk-accent;
+    border-color: $dk-accent;
+    color: $dk-deep;
+  }
+
+  /* project pages (files/saturn/saturn.css .sat, files/neptune/neptune.css .npt):
+     the neutral variables follow the dark palette; the role colors
+     (--sat-f1, --np-con, ...) keep their hue and are used as-is for strokes
+     and badge fills, with lighter tints wherever they color text. */
+  .sat {
+    --sat-ink: #{$dk-text};
+    --sat-muted: #{$dk-muted};
+    --sat-line: #{$dk-border};
+    --sat-soft: #{$dk-surface};
+    --sat-accent: #{$dk-accent};
+  }
+  .npt {
+    --np-ink: #{$dk-text};
+    --np-muted: #{$dk-muted};
+    --np-line: #{$dk-border};
+    --np-soft: #{$dk-surface};
+    --np-accent: #{$dk-accent};
+  }
+  .npt {
+    /* node, legend and chip fills: the role color at ~18% over the panel, opaque */
+    --np-con-bg: #213a2c;
+    --np-sl-bg: #233649;
+    --np-imp-bg: #312d4e;
+    --np-grad-bg: #3f281e;
+  }
+
+  /* shared pieces of both walkthroughs */
+  .sat-demo, .npt-demo {
+    background: $dk-surface;
+    border-color: $dk-border;
+    box-shadow: none;
+  }
+  .sat-step, .npt-step,
+  .sd-panel, .nd-panel,
+  .sd-card { background: $dk-surface; border-color: $dk-border; }
+  .sat-demo .sd-panel, .npt-demo .nd-panel { background: $dk-bg; }
+  .sat table.sat-t thead th,
+  .npt table.npt-t thead th { border-bottom-color: $dk-border-2; }
+  .sd-q-tag, .nd-q-tag { background: $dk-border-2; color: $dk-heading; }
+
+  .sd-pre, .nd-pre { color: $dk-text; }
+  .sd-pre.sd-pre-on { background: $dk-surface-2; }
+  .sd-ln.sd-on, .nd-ln.nd-on { background: rgba($dk-amber, 0.2); }
+  .sd-s, .nd-s { color: #8ce99a; }
+  .sd-k, .nd-kw { color: #e599f7; }
+  .sd-f, .nd-fn, .nd-op { color: #74c0fc; }
+  .sd-caret, .nd-caret { background: $dk-text; }
+
+  .sd-tname b, .sd-sel-n b, .nd-tname b { background: $dk-border-2; color: $dk-heading; }
+  .sd-cell, .sd-sel-bar, .nd-cell { background: $dk-surface-2; }
+  /* score bars: saturated fills, so the light value label reads on the bar and off it */
+  .sd-cell span, .nd-cell span { color: $dk-heading; }
+  .sd-cell i, .nd-cell.c-con i { background: #2b8a3e; }
+  .sd-cell.sd-c-obj i { background: #6741d9; }
+  .sd-cell.sd-c-cam i, .nd-cell.c-sl i { background: #1971c2; }
+  .sd-cell.sd-c-and i { background: #5c636a; }
+  .sd-tr.sd-win .sd-c-and i { background: #2f9e44; }
+  .sd-sel-bar i { background: #6c757d; }
+  .sd-tr.sd-win, .sd-sel-r.sd-win, .nd-tr.nd-win { background: rgba(64, 192, 87, 0.14); }
+  .sd-dot { box-shadow: 0 0 0 2px rgba($dk-bg, 0.9); }
+
+  .sd-pill, .nd-pill { background: transparent; border-color: $dk-border-2; color: $dk-muted; }
+  .sd-pill span, .nd-pill span { background: $dk-border-2; color: $dk-text; }
+  .sd-pill.sd-done span, .nd-pill.nd-done span { background: rgba(77, 171, 247, 0.22); color: #a5d8ff; }
+  .sd-pill.sd-on, .nd-pill.nd-on { border-color: $dk-accent; color: $dk-heading; background: rgba($dk-accent, 0.12); }
+  .sd-pill.sd-on span, .nd-pill.nd-on span { background: $dk-accent; color: $dk-deep; }
+  .npt-tune .nd-pill.nd-on { border-color: #ff922b; background: var(--np-grad-bg); }
+  .npt-tune .nd-pill.nd-on span { background: #ff922b; }
+  .sd-b, .nd-b { background: $dk-surface-2; border-color: $dk-border-2; color: $dk-text; }
+  .sd-b:hover, .nd-b:hover { border-color: $dk-accent; color: $dk-accent; }
+  .sd-b-main, .nd-b-main { background: $dk-accent; border-color: $dk-accent; color: $dk-deep; }
+  .sd-b-main:hover, .nd-b-main:hover { background: $dk-accent-hv; border-color: $dk-accent-hv; color: $dk-deep; }
+  .npt-tune .nd-b-main { background: #ff922b; border-color: #ff922b; }
+  .npt-tune .nd-b-main:hover { background: #ffa94d; border-color: #ffa94d; }
+  .sd-prog, .nd-prog { background: $dk-border; }
+  .sd-prog i, .nd-prog i { background: $dk-accent; }
+  .npt-tune .nd-prog i { background: #ff922b; }
+  .sd-tick { background: $dk-surface; box-shadow: 0 0 0 1px $dk-border-2; }
+  .nd-tick { background: $dk-surface; }
+  .nd-cap code { background: $dk-surface-2; }
+
+  /* role colors used as text: lighter tints of the same hue */
+  .sd-m-t, .sd-ok { color: #69db7c; }
+  .sd-m-obj, .sd-c-obj, .sd-th .sd-c-obj { color: #b197fc; }
+  .sd-m-cam, .sd-c-cam, .sd-th .sd-c-cam { color: #74c0fc; }
+  .sd-x { color: #ff8787; }
+  .npt-k-con, .nd-c-con, .nd-th .c-con, .nd-gtmark { color: #69db7c; }
+  .npt-k-sl, .nd-c-sl, .nd-th .c-sl { color: #74c0fc; }
+  .npt-k-imp, .nd-c-imp { color: #b197fc; }
+  .npt-k-grad, .nd-c-grad, .nd-loss-txt { color: #ff922b; }
+
+  /* SATURN verdict cards */
+  .sd-card blockquote { color: $dk-muted; }
+  .sd-card-sat { border-color: rgba(64, 192, 87, 0.55); background: rgba(64, 192, 87, 0.1); }
+  .sd-card-bad { border-color: rgba(255, 107, 107, 0.45); background: rgba(255, 107, 107, 0.07); }
+
+  /* NePTune program tree (SVG) */
+  .nd-edge { stroke: #6c757d; }
+  .nd-edge.e-vlm { stroke: #3d7a4a; }
+  .nd-edge.e-off { stroke: $dk-border-2; }
+  .nd-region-t { fill: #74c0fc; }
+  .nd-region-t.rg-grad { fill: #ff922b; }
+  .nd-imp-t { fill: #b197fc; }
+  .nd-imp-t tspan + tspan { fill: #a99be0; }
+  .nd-node .nl { fill: $dk-heading; }
+  .nd-node .ns { fill: $dk-muted; }
+  .nd-node.k-con .nl { fill: #8ce99a; }
+  .nd-node.k-sl .nl { fill: #a5d8ff; }
+  .nd-node.k-imp .nl { fill: #d0bfff; }
+  .nd-node.k-vlm rect.nb { fill: #1d2a21; stroke: #3d7a4a; }
+  .nd-node.k-loss .nl { fill: #ffa94d; }
+  .nd-node.k-loss .ns { fill: #e8a06a; }
+  .nd-bar-bg { fill: rgba($dk-bg, 0.85); stroke: rgba(255, 255, 255, 0.08); }
+  .nd-bar.b-con { fill: #2b8a3e; }
+  .nd-bar.b-sl { fill: #1971c2; }
+  .nd-bar.b-tgt { stroke: $dk-text; }
+  .nd-bval { fill: $dk-text; }
+  .nd-badge rect { fill: $dk-border-2; }
+  .nd-chip rect { fill: $dk-surface; }
+  .nd-chip text { fill: #d0bfff; }
+  .nd-chipfly { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+  .nd-chipfly.k-con { color: #8ce99a; }
+  .nd-chipfly.k-sl { color: #a5d8ff; }
+  .nd-chipfly.k-imp { color: #d0bfff; }
+  .sat-tldr, .npt-tldr {
+    background: $dk-surface;
+    border: 1px solid $dk-border;
+    border-left: 4px solid $dk-accent;
+  }
+  .sat table.sat-t tr.sat-ours td,
+  .npt table.npt-t tr.npt-ours td { background: rgba($dk-amber, 0.12); }
+}

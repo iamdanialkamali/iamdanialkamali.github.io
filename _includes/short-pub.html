@@ -159,7 +159,8 @@
 <div class="pub-item">
   {% if post.image %}
   <a class="pub-thumb" href="{{ pub_url }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ base_path }}/{{ post.image }}" alt="" loading="lazy">
+    <img{% if post.image_dark %} class="img--light"{% endif %} src="{{ base_path }}/{{ post.image }}" alt="" loading="lazy">
+    {% if post.image_dark %}<img class="img--dark" src="{{ base_path }}/{{ post.image_dark }}" alt="" loading="lazy">{% endif %}
   </a>
   {% endif %}
   <div class="pub-body">

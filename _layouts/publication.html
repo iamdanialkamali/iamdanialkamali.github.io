@@ -271,7 +271,8 @@ layout: default
           </div>
           {% if page.header %}
           <div style="display: flex; justify-content: center; align-items: center;">
-          <img style="width: 100%" src="{{ base_path }}/{{ page.header }}">
+          <img{% if page.header_dark %} class="img--light"{% endif %} style="width: 100%" src="{{ base_path }}/{{ page.header }}">
+          {% if page.header_dark %}<img class="img--dark" style="width: 100%" src="{{ base_path }}/{{ page.header_dark }}" alt="" loading="lazy">{% endif %}
           </div>
           {% endif %}
         </header>

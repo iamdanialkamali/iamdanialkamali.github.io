@@ -10,6 +10,7 @@ affiliations: 'Michigan State University'
 award: 'Best Paper Award, MSLD 2026'
 highlight: 'Oral, SpaVLE Workshop @ NeurIPS 2025'
 image: "files/neptune/img.jpg"
+image_dark: "files/neptune/img.dark.jpg"
 paperurl: 'https://arxiv.org/pdf/2509.25757'
 arxivurl: 'https://arxiv.org/abs/2509.25757'
 openreviewurl: 'https://openreview.net/forum?id=8H0TkSusWI'
@@ -56,7 +57,8 @@ url={https://openreview.net/forum?id=8H0TkSusWI}
 <h2 id="method">How NePTune works</h2>
 
 <figure>
-<img src="{{ site.baseurl }}/files/neptune/compositional.webp" alt="A query is decomposed into the concepts behind, brown, red and sphere, which are scored and composed into a logical form" loading="lazy" width="1800" height="479">
+<img class="img--light" src="{{ site.baseurl }}/files/neptune/compositional.webp" alt="A query is decomposed into the concepts behind, brown, red and sphere, which are scored and composed into a logical form" loading="lazy" width="1800" height="479">
+<img class="img--dark" src="{{ site.baseurl }}/files/neptune/compositional.dark.webp" alt="A query is decomposed into the concepts behind, brown, red and sphere, which are scored and composed into a logical form" loading="lazy" width="1800" height="479">
 <figcaption>Figure 1 of the paper. The query is decomposed into symbolic concepts such as <i>red</i> and <i>sphere</i>, which are then composed to reason explicitly over objects and their relations.</figcaption>
 </figure>
 

@@ -563,7 +563,8 @@
     function buildPhase(P1, P2) {   // shared: typing (P1) and code -> tree (P2)
       var u = seg(P1, TY0, TY1);
       showTyped(Math.round(totalChars * u), u > 0 && u < 1);
-      setStyle(pre, 'backgroundColor', 'rgba(248, 249, 250, ' + seg(P1, 0, TY0).toFixed(3) + ')');
+      var preRGB = document.documentElement.getAttribute('data-theme') === 'dark' ? '34, 38, 44' : '248, 249, 250';
+      setStyle(pre, 'backgroundColor', 'rgba(' + preRGB + ', ' + seg(P1, 0, TY0).toFixed(3) + ')');
       lineEls.forEach(function (l, i) {
         var tEnd = TY0 + (TY1 - TY0) * lineEnd[i];
         var a = seg(P1, tEnd, tEnd + TFADE).toFixed(3);

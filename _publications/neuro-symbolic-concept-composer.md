@@ -6,7 +6,9 @@ date: 2025-01-01
 venue: 'Association for the Advancement of Artificial Intelligence (AAAI)'
 authors: 'Danial Kamali, Elham J. Barezi, Parisa Kordjamshidi'
 image: "files/neuro-symbolic-concept-composer/img.jpg"
+image_dark: "files/neuro-symbolic-concept-composer/img.dark.jpg"
 header: "files/neuro-symbolic-concept-composer/pipeline.svg"
+header_dark: "files/neuro-symbolic-concept-composer/pipeline.dark.svg"
 paperurl: 'https://arxiv.org/abs/2412.15588'
 codeurl: "https://github.com/HLR/NeSyCoCo"
 bibtex: "
@@ -39,19 +41,22 @@ NeSyCoCo is a neuro-symbolic visual reasoning framework that tackles generalizat
 ### **Key Components**
 - **Language-to-Program Module**: Converts natural language queries into symbolic programs using **dependency parsing**.
   <div style="text-align: center;">
-    <img style="width: 50%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/language_to_program.svg" alt="Figure 2 illustrates the language-to-program process">
+    <img class="img--light" style="width: 50%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/language_to_program.svg" alt="Figure 2 illustrates the language-to-program process">
+    <img class="img--dark" style="width: 50%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/language_to_program.dark.svg" alt="Figure 2 illustrates the language-to-program process">
     <p><em>Language-to-Program process</em></p>
   </div>
 - **Perception Module**: Extracts visual features and relationships from images via models like Mask RCNN.
 - **Differentiable Executor**: Executes symbolic programs with soft composition for robust generalization.
   - **Predicate Functions**:
     <div style="text-align: center;">
-      <img style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/predicate_function.svg" alt="Figure 3 illustrates the First-Order Logic functions">
+      <img class="img--light" style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/predicate_function.svg" alt="Figure 3 illustrates the First-Order Logic functions">
+      <img class="img--dark" style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/predicate_function.dark.svg" alt="Figure 3 illustrates the First-Order Logic functions">
       <p><em>Generalizable predicate function compared to LEFT</em></p>
     </div>
   - **First-Order-Logic Function**
     <div style="text-align: center;">
-      <img style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/fol_functions.png" alt="Figure 3 illustrates the First-Order Logic functions">
+      <img class="img--light" style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/fol_functions.png" alt="Figure 3 illustrates the First-Order Logic functions">
+      <img class="img--dark" style="width: 80%; margin: 2em 0em 1em 0em;" src="../files/neuro-symbolic-concept-composer/fol_functions.dark.png" alt="Figure 3 illustrates the First-Order Logic functions">
       <p><em>FOL functions</em></p>
     </div>
 ---
@@ -80,7 +85,8 @@ NeSyCoCo is a neuro-symbolic visual reasoning framework that tackles generalizat
     - Maintained **73.4% accuracy** on the hardest splits.
 
 <div style="text-align: center;">
-  <img style="width: 70%" src="../files/neuro-symbolic-concept-composer/correlation.svg" alt="Figure 5 demonstrates the relationship between predicate embeddings’ similarity and generalization accuracy">
+  <img class="img--light" style="width: 70%" src="../files/neuro-symbolic-concept-composer/correlation.svg" alt="Figure 5 demonstrates the relationship between predicate embeddings’ similarity and generalization accuracy">
+  <img class="img--dark" style="width: 70%" src="../files/neuro-symbolic-concept-composer/correlation.dark.svg" alt="Figure 5 demonstrates the relationship between predicate embeddings’ similarity and generalization accuracy">
   <p><em>Figure 5: Predicate Embeddings Similarity vs. Pearson Correlation of Predicate Score</em></p>
 </div>
 
@@ -104,10 +110,12 @@ NeSyCoCo is a neuro-symbolic visual reasoning framework that tackles generalizat
 <div>
 <div style="display: inline-flex; justify-content: center; gap: 20px; text-align: center;">
   <div style="text-align: center; width: 100%;">
-    <img src="../files/neuro-symbolic-concept-composer/box_plot_left.svg" alt="Figure 4.1 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
+    <img class="img--light" src="../files/neuro-symbolic-concept-composer/box_plot_left.svg" alt="Figure 4.1 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
+    <img class="img--dark" src="../files/neuro-symbolic-concept-composer/box_plot_left.dark.svg" alt="Figure 4.1 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
   </div>
   <div style="text-align: center; width: 100%;">
-    <img src="../files/neuro-symbolic-concept-composer/box_plot_nesycoco.svg" alt="Figure 4.2 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
+    <img class="img--light" src="../files/neuro-symbolic-concept-composer/box_plot_nesycoco.svg" alt="Figure 4.2 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
+    <img class="img--dark" src="../files/neuro-symbolic-concept-composer/box_plot_nesycoco.dark.svg" alt="Figure 4.2 compares NeSyCoCo’s normalized predicate scores with the previous LEFT method.">
   </div>
 </div>
 <div style="text-align: center;">

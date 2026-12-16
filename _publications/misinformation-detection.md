@@ -8,6 +8,8 @@ venue: 'Joint International Conference on Computational Linguistics, Language Re
 authors: 'Danial Kamali, Joseph D. Romain, Huiyi Liu, Wei Peng, Jingbo Meng, Parisa Kordjamshidi'
 image: "files/misinformation-detection/img.png"
 header: "files/misinformation-detection/header.png"
+image_dark: "files/misinformation-detection/img.dark.png"
+header_dark: "files/misinformation-detection/header.dark.png"
 paperurl: 'https://aclanthology.org/2024.lrec-main.1501.pdf'
 slidesurl: "files/misinformation-detection/slides.pdf"
 posterurl: "files/misinformation-detection/poster.pdf"

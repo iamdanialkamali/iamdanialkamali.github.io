@@ -7,7 +7,9 @@ date: 2023-12-06
 venue: "The Conference on Empirical Methods in Natural Language Processing Genbench Workshop (EMNLP)"
 authors: 'Danial Kamali, Parisa Kordjamshidi'
 image: "files/syntax-guided-transformer/img.png"
+image_dark: "files/syntax-guided-transformer/img.dark.jpg"
 header: "files/syntax-guided-transformer/header.png"
+header_dark: "files/syntax-guided-transformer/header.dark.png"
 paperurl: "https://aclanthology.org/2023.genbench-1.10.pdf"
 slidesurl: "files/syntax-guided-transformer/slides.pdf"
 posterurl: "files/syntax-guided-transformer/poster.pdf"
